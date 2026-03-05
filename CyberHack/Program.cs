@@ -10,12 +10,13 @@ namespace CyberHack
             string systemName = Console.ReadLine();
             string hackName = Console.ReadLine();
             
-            
+            string [] hackNameSplit = hackName.Split(' ');
 
-
-            if (systemName == Enum.GetName(SystemType.CorporateServer))
+            for(int i = 0; i < hackNameSplit.GetLength(0); i++)
             {
-                if((hackName == Enum.GetName(HackTool.Phishing) || hackName == Enum.GetName(HackTool.Backdoor)) && (hackName ==Enum.GetName(HackTool.BruteForce)  || hackName ==Enum.GetName(HackTool.ZeroDay) ) )
+             if (systemName == Enum.GetName(SystemType.CorporateServer))
+            {
+                if((hackNameSplit[i] == Enum.GetName(HackTool.Phishing) || hackNameSplit[i] == Enum.GetName(HackTool.Backdoor)) && (hackNameSplit[i] ==Enum.GetName(HackTool.BruteForce)  || hackNameSplit[i] ==Enum.GetName(HackTool.ZeroDay) ) )
                 {
                     hacked = true;
                 }
@@ -23,7 +24,7 @@ namespace CyberHack
 
             else if (systemName == Enum.GetName(SystemType.BankDatabase))
             {
-                if((hackName == Enum.GetName(HackTool.ZeroDay) && hackName == Enum.GetName(HackTool.Backdoor)) || (hackName == Enum.GetName(HackTool.QuantumExploit) && hackName == Enum.GetName(HackTool.Phishing)) )
+                if((hackNameSplit[i] == Enum.GetName(HackTool.ZeroDay) && hackNameSplit[i] == Enum.GetName(HackTool.Backdoor)) || (hackNameSplit[i] == Enum.GetName(HackTool.QuantumExploit) && hackNameSplit[i] == Enum.GetName(HackTool.Phishing)) )
                 {
                     hacked = true;
                 }
@@ -31,24 +32,20 @@ namespace CyberHack
 
             else if (systemName == Enum.GetName(SystemType.SmartCityCore))
             {
-                if((hackName == Enum.GetName(HackTool.AIOverride) && hackName == Enum.GetName(HackTool.Backdoor)) || (hackName == Enum.GetName(HackTool.ZeroDay) && hackName == Enum.GetName(HackTool.BruteForce))|| (hackName == Enum.GetName(HackTool.QuantumExploit) && hackName == Enum.GetName(HackTool.Phishing)) )
+                if((hackNameSplit[i] == Enum.GetName(HackTool.AIOverride) && hackNameSplit[i] == Enum.GetName(HackTool.Backdoor)) || (hackNameSplit[i] == Enum.GetName(HackTool.ZeroDay) && hackNameSplit[i] == Enum.GetName(HackTool.BruteForce))|| (hackNameSplit[i] == Enum.GetName(HackTool.QuantumExploit) && hackNameSplit[i] == Enum.GetName(HackTool.Phishing)) )
                 {
                     hacked = true;
                 }
             }
-
-            else if (systemName == Enum.GetName(SystemType.MilitaryAI))
+                        else if (systemName == Enum.GetName(SystemType.MilitaryAI))
             {
-                if(hackName == Enum.GetName(HackTool.ZeroDay) && hackName == Enum.GetName(HackTool.AIOverride) && (hackName == Enum.GetName(HackTool.Backdoor) || hackName == Enum.GetName(HackTool.BruteForce)) && (hackName == Enum.GetName(HackTool.Phishing) || hackName == Enum.GetName(HackTool.QuantumExploit)) )
+                if(hackNameSplit[i] == Enum.GetName(HackTool.ZeroDay) && hackNameSplit[i] == Enum.GetName(HackTool.AIOverride) && (hackNameSplit[i] == Enum.GetName(HackTool.Backdoor) || hackNameSplit[i] == Enum.GetName(HackTool.BruteForce)) && (hackNameSplit[i] == Enum.GetName(HackTool.Phishing) || hackNameSplit[i] == Enum.GetName(HackTool.QuantumExploit)) )
                 {
                     hacked = true;
                 }
             }
 
-
-
-
-
+            }
 
             if (hacked)
             {

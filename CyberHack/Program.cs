@@ -6,7 +6,17 @@ namespace CyberHack
     {
         private static void Main(string[] args)
         {
-            Console.WriteLine("Hello LP!");
+            
+            string systemName = Console.ReadLine();
+            string hackName = Console.ReadLine();
+
+            string test = Convert.ToString(SystemType.BankDatabase);
+
+            Console.Write(test);
+
+
+
+
         }
     }
 }
